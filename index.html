@@ -46,9 +46,9 @@ WN={'01':'Yellow House garage','02':'Green House, upstairs by the stairs','03':'
 const IC=['Deadshot','Death Perception','Double Tap','Elemental Pop','Juggernog','Melee Macchiato','Mule Kick','PhD Flopper','Speed Cola','Stamin-Up','Vulture Aid',"Widow's Wine",'Wisp Tea'],
 v=['','','',''],
 fld=i=>`<fieldset class="pk"><legend>${N[i]}</legend><div class="gr">${[...L[i]].sort().map(p=>`<button type="button" data-s="${i}" data-p="${p}" aria-pressed="false"><i style="--i:${IC.indexOf(p)}"></i>${p}</button>`).join('')}</div></fieldset>`;
-$('f1').innerHTML=[2,1,0,3].map(fld).join('');
-$('h').innerHTML='<th class="name">Layout</th><th>Game numbers</th><th>Mannequin</th><th>Cyst</th><th>Stock wall</th>'+[2,1,0,3,7,6,5,4,8,9].map(i=>`<th>${i<4?'Destroyed':'Clean'}: ${N[i]}</th>`).join('');
-$('t').innerHTML=D.map((d,i)=>`<tr><td class="name">${i+1}</td><td>${d.n.join(', ')}</td><td>${d.m[0]+1}</td><td>${d.c[0]+1}</td><td>${d.w.map(w=>WN[w].split(',')[0]).join(', ')}</td>${[2,1,0,3,7,6,5,4,8,9].map(j=>`<td>${d.p[j]}</td>`).join('')}</tr>`).join('');
+$('f1').innerHTML=[1,2,0,3].map(fld).join('');
+$('h').innerHTML='<th class="name">Layout</th><th>Game numbers</th><th>Mannequin</th><th>Cyst</th><th>Stock wall</th>'+[1,2,0,3,7,6,5,4,8,9].map(i=>`<th>${i<4?'Destroyed':'Clean'}: ${N[i]}</th>`).join('');
+$('t').innerHTML=D.map((d,i)=>`<tr><td class="name">${i+1}</td><td>${d.n.join(', ')}</td><td>${d.m[0]+1}</td><td>${d.c[0]+1}</td><td>${d.w.map(w=>WN[w].split(',')[0]).join(', ')}</td>${[1,2,0,3,7,6,5,4,8,9].map(j=>`<td>${d.p[j]}</td>`).join('')}</tr>`).join('');
 // game position -> pixel on map.png, fitted to the outline and checked against the door positions
 const [TH,SC,TX,TY]=[0.78379, 7.702, 305.08, 144.23],cs=Math.cos(TH),sn=Math.sin(TH),
 X=([x,y])=>TX+((x-55518)*cs-(y+30970)*sn)/SC,Y=([x,y])=>TY-((x-55518)*sn+(y+30970)*cs)/SC,
